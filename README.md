@@ -51,6 +51,20 @@
 
 ---
 
+## 🛠️ Useful Commands
+
+```text
+make fap             Build the Flipper application
+make fap-launch      Build and launch it on the Flipper
+make android         Build the Android APK
+make android-install Build and install the Android APK
+make bridge-wheel    Build the Python gateway wheel
+make bridge-install  Install the Python gateway
+make clean           Remove generated outputs
+```
+
+---
+
 ## 🧩 Architecture
 
 ```text
@@ -65,111 +79,6 @@ In Auto mode, FlipNet tries USB first, then BLE, then switches to Offline when n
 
 ---
 
-## 🚀 Usage
-
-To use this project, follow the steps below from the project directory.
-
-### 1️⃣ Build the Flipper Zero application
-
-Build the FAP with Docker:
-
-```sh
-docker compose run --rm --build flipper-build
-```
-
-The generated application is written to:
-
-```text
-apps/flipper/dist/flipnet.fap
-```
-
-Build and launch it directly on a connected Flipper Zero from Linux:
-
-```sh
-docker compose run --rm --build flipper-launch
-```
-
-### 2️⃣ Install the PC gateway
-
-Install and start the Python gateway:
-
-```sh
-python -m pip install ./bridge
-flipnet-bridge doctor --strict
-flipnet-bridge
-```
-
-Linux and Alpine Linux can install it as a system service with:
-
-```sh
-./bridge/installers/install-linux.sh
-```
-
-On a minimal Alpine Linux host, install the Python tooling first:
-
-```sh
-doas apk add python3 py3-pip py3-virtualenv
-```
-
-BLE additionally uses D-Bus and BlueZ (`apk add dbus bluez`); USB does not.
-The installer supports OpenRC plus udev/eudev or mdev/mdevd and does not
-require glibc.
-
-### 3️⃣ Build the Android application
-
-Build the APK with Docker:
-
-```sh
-docker compose run --rm --build android-build
-```
-
-The Android SDK and Build Tools are already included in the Docker image.
-The compilation itself does not download packages from Google or Maven.
-
-The generated APK is written to:
-
-```text
-apps/android/dist/flipnet-debug.apk
-```
-
-Build and install it on a connected Android device from Linux:
-
-```sh
-docker compose run --rm --build android-install
-```
-
----
-
-## 🧱 Components
-
-### Flipper Zero
-
-The FAP provides the menus, connection status, requests and result views. Heavy operations are delegated to the active gateway.
-
-### PC gateway
-
-The Python gateway runs on Linux, macOS and Windows. It provides network, system, Internet, monitoring, workspace and plugin services.
-
-### Android gateway
-
-The Android companion provides BLE and USB OTG connectivity, a unified Companion dashboard, Android applications, direct Flipper file management and a live scrollable console.
-
-### Android navigation
-
-The Android navigation bar is organized as:
-
-```text
-Home | Companion | Files | Console | Settings
-```
-
-- **Companion** combines gateway monitoring and Phone Link controls in one place.
-- **Files** browses the Flipper microSD (`/ext`) and internal (`/int`) storage directly over the active FlipNet USB or BLE link.
-- File management supports download, multi-file upload, recursive folder upload, rename, delete and folder creation on the microSD. Internal storage is deliberately read-only.
-- Uploads and downloads are transferred in chunks with progress/cancel handling and their file payloads are redacted from the live console.
-
-
----
-
 ## 🧩 Plugins
 
 FlipNet plugins are declarative `.flipnet-plugin` packages. They cannot contain executable code.
@@ -178,20 +87,6 @@ FlipNet plugins are declarative `.flipnet-plugin` packages. They cannot contain 
 flipnet-bridge plugin validate ./my-plugin.flipnet-plugin
 flipnet-bridge plugin install ./my-plugin.flipnet-plugin --sha256 CHECKSUM
 flipnet-bridge plugin list
-```
-
----
-
-## 🛠️ Useful Commands
-
-```text
-make fap             Build the Flipper application
-make fap-launch      Build and launch it on the Flipper
-make android         Build the Android APK
-make android-install Build and install the Android APK
-make bridge-wheel    Build the Python gateway wheel
-make bridge-install  Install the Python gateway
-make clean           Remove generated outputs
 ```
 
 ---
