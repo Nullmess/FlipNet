@@ -65,7 +65,7 @@ make clean           Remove generated outputs
 
 ---
 
-## 🧩 Architecture
+## 🖇️ Architecture
 
 ```text
 Flipper Zero
