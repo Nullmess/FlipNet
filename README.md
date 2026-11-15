@@ -9,7 +9,7 @@
 <br>
 
 <p align="center">
-    🐬 Portable Flipper Zero interface for network, system and automation tools.<br>
+    🐬 Weave prototype FAP for Flipper Zero network access without Wi-Fi hardware.<br>
     <sub>For administration, diagnostics, and authorized security testing only.</sub>
 </p>
 
