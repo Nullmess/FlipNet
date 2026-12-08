@@ -26,10 +26,6 @@
     <img src="https://hits.sh/github.com/nullmess/FlipNet.svg?label=views" alt="Views">
 </p>
 
-<p align="center">
-    <img src="assets/branding/flipnet-cover.png" alt="FlipNet preview" width="900">
-</p>
-
 ---
 
 ## ✨ Features
